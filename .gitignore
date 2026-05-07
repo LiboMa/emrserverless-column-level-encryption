@@ -1,0 +1,47 @@
+# ---- Terraform ----
+# provider 二进制、模块缓存
+.terraform/
+.terraform.lock.hcl
+
+# state 文件含有真实资源 ID、账号 ID、可能的密钥 ciphertext，严禁入库
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+
+# plan 产物 & variables（可能含敏感值）
+*.tfplan
+*.tfvars
+*.tfvars.json
+!example.tfvars
+
+# ---- 构建/运行产物 ----
+# Docker 打的 Linux venv，体积大，通过 ./scripts/build_venv.sh 可复现
+pyspark_venv.tar.gz
+
+# 本地样本数据，通过 data/gen_sample.py 可复现
+sample.parquet
+*.parquet
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ---- IDE / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---- 日志 / 临时 ----
+*.log
+*.tmp
+/tmp/
